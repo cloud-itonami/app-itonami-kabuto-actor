@@ -1,0 +1,264 @@
+import type { PropertyDef as $PropertyDef } from '@osdk/client';
+import { $osdkMetadata } from '../../OntologyMetadata.js';
+import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ResilienceFinding } from './ResilienceFinding.js';
+import type {
+  PropertyKeys as $PropertyKeys,
+  ObjectTypeDefinition as $ObjectTypeDefinition,
+  ObjectMetadata as $ObjectMetadata,
+} from '@osdk/client';
+import type {
+  ObjectSet as $ObjectSet,
+  Osdk as $Osdk,
+  OsdkObject as $OsdkObject,
+  PropertyValueWireToClient as $PropType,
+  SingleLinkAccessor as $SingleLinkAccessor,
+} from '@osdk/client';
+
+export namespace BpmnProcessTemplate {
+  export type PropertyKeys =
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'gateCount'
+    | 'governanceStatus'
+    | 'isActive'
+    | 'lastModifiedAt'
+    | 'manifestCid'
+    | 'processName'
+    | 'processVersion'
+    | 'templateId'
+    | 'updatedAt'
+    | 'validationDigest';
+
+  export interface Links {
+    readonly resilienceFindings: ResilienceFinding.ObjectSet;
+  }
+
+  export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GateCount'
+     */
+    readonly gateCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastModifiedAt'
+     */
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ManifestCid'
+     */
+    readonly manifestCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProcessName'
+     */
+    readonly processName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProcessVersion'
+     */
+    readonly processVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TemplateId'
+     */
+    readonly templateId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
+  }
+  export type StrictProps = Props;
+
+  export interface ObjectSet extends $ObjectSet<BpmnProcessTemplate, BpmnProcessTemplate.ObjectSet> {}
+
+  export type OsdkInstance<
+    OPTIONS extends never | '$rid' = never,
+    K extends keyof BpmnProcessTemplate.Props = keyof BpmnProcessTemplate.Props,
+  > = $Osdk.Instance<BpmnProcessTemplate, OPTIONS, K>;
+
+  /** @deprecated use OsdkInstance */
+  export type OsdkObject<
+    OPTIONS extends never | '$rid' = never,
+    K extends keyof BpmnProcessTemplate.Props = keyof BpmnProcessTemplate.Props,
+  > = OsdkInstance<OPTIONS, K>;
+}
+
+export interface BpmnProcessTemplate extends $ObjectTypeDefinition {
+  osdkMetadata: typeof $osdkMetadata;
+  type: 'object';
+  apiName: 'BpmnProcessTemplate';
+  primaryKeyApiName: 'templateId';
+  primaryKeyType: 'string';
+  __DefinitionMetadata?: {
+    objectSet: BpmnProcessTemplate.ObjectSet;
+    props: BpmnProcessTemplate.Props;
+    linksType: BpmnProcessTemplate.Links;
+    strictProps: BpmnProcessTemplate.StrictProps;
+    requiredProps: 'templateId';
+    apiName: 'BpmnProcessTemplate';
+    description: 'A BPMN process template used to model supply-chain resilience workflows and governance gates.';
+    displayName: 'BPMN Process Template';
+    icon: {
+      type: 'blueprint';
+      color: '#2D72D2';
+      name: 'cube';
+    };
+    implements: [];
+    interfaceMap: {
+      DomainGovernedArtifact: {};
+    };
+    inverseInterfaceMap: {
+      DomainGovernedArtifact: {};
+    };
+    links: {
+      resilienceFindings: $ObjectMetadata.Link<ResilienceFinding, true>;
+    };
+    pluralDisplayName: '';
+    primaryKeyApiName: 'templateId';
+    primaryKeyType: 'string';
+    properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GateCount'
+       */
+      gateCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastModifiedAt'
+       */
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ManifestCid'
+       */
+      manifestCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProcessName'
+       */
+      processName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProcessVersion'
+       */
+      processVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TemplateId'
+       */
+      templateId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+    };
+    rid: 'ri.BpmnProcessTemplate';
+    status: 'ACTIVE';
+    titleProperty: 'templateId';
+    type: 'object';
+    visibility: undefined;
+  };
+}
+
+export const BpmnProcessTemplate = {
+  type: 'object',
+  apiName: 'BpmnProcessTemplate',
+  osdkMetadata: $osdkMetadata,
+  primaryKeyApiName: 'templateId',
+  primaryKeyType: 'string',
+  internalDoNotUseMetadata: {
+    rid: 'ri.BpmnProcessTemplate',
+  },
+} satisfies BpmnProcessTemplate & { internalDoNotUseMetadata: { rid: string } } as BpmnProcessTemplate;

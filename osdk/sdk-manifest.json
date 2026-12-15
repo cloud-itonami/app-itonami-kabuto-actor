@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kabuto-actor-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKabutoActor",
+  "ontologySha256": "ddb9cea18e02f59a000216bbdfc482c521cb0edc42f41aef095675f0733fd6bd",
+  "ontologyMetadataSha256": "236b1fbe90f02562875ea2e9910ab10cc225de36e7b2a2ce56d598587e570f4c",
+  "sdkTreeSha256": "052ee3b5afcc7fdedb0dbb5f73ba66ea3ab174ed882ea4765b90852bc520fdfd",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d856b30b82863535008f5948870e516f60760a526cb30d225196e9086610f6de"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "25f18e659c4a14279186bd64f5bb1dad01aeab2ff64c416b68e3eec2f80f43e7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "17c6b0e3b201651ecc15b37ba6f5a81c65fe2245d6ccdd380944e27910696e47"
+    },
+    {
+      "path": "sdk/ontology/actions/analyzeResilience.ts",
+      "sha256": "fead2fb86a95698a25c6eb06352b1d4b669ebb998c5c0caa14a823de51aa95bd"
+    },
+    {
+      "path": "sdk/ontology/actions/approveSocialPost.ts",
+      "sha256": "a619127b1ad70d6b65e90439b610950f89bfcc40f15109978677335bff9bd515"
+    },
+    {
+      "path": "sdk/ontology/actions/publishIntelReport.ts",
+      "sha256": "62209641e7ff105f4a07fdf463daa60bb23743efa57a742f3b76cd2924a2b3d6"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSupplyChainViz.ts",
+      "sha256": "a00d69b372be981234e596025458f7b477da2e5264bf86f513448bb50a38ac2f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPublicCompany.ts",
+      "sha256": "fdec8917c77f60814141217c46d06bd91dcd019040027a1330c1262eb23f5c21"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSupplyEdge.ts",
+      "sha256": "2e3e98923ffdf7046fdbaacf0c663e1191bc398683017a54765e01d3aacd792f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "cb98705cd7d61d35d227f13c193c35f80d917aa269f26cfdd801b9c1ee4679e4"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4bc1932f150e4e4367f7e49e5504fb112f116c59627c58e80ba90b6d42700798"
+    },
+    {
+      "path": "sdk/ontology/objects/BpmnProcessTemplate.ts",
+      "sha256": "231fdd10087c1bb3b2f1f3a1f42a9d48bbf398b2bf42c1bc89ed54d1460cdca9"
+    },
+    {
+      "path": "sdk/ontology/objects/IntelReport.ts",
+      "sha256": "095aab66dd362a2bf9ff6ee7fa4ac9a2954a5d7f02fed4bcd29252b488e06b05"
+    },
+    {
+      "path": "sdk/ontology/objects/PublicCompany.ts",
+      "sha256": "6e3bf0442761df69d86968934d7c5258e0530eb047f577dbaf593e6a52867192"
+    },
+    {
+      "path": "sdk/ontology/objects/ResilienceFinding.ts",
+      "sha256": "746be6fa985b4f3fd7b64bb9cdfa4386bcd825dd1659b5068de65a410d5ed41e"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPost.ts",
+      "sha256": "b02a58df8074f08dcbfcb3d5c92d640c802c9a1d0426baef13ab61c678f8e9e6"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyEdge.ts",
+      "sha256": "a8fc2ca1368b14be5a0cb6f96b0e4c2682633f4f7d0d2606e89c4cf8527aa4e5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
