@@ -2,7 +2,6 @@ export {
   analyzeResilience,
   approveSocialPost,
   publishIntelReport,
-  publishSupplyChainViz,
   registerPublicCompany,
   registerSupplyEdge,
 } from './ontology/actions.js';
@@ -13,7 +12,9 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   BpmnProcessTemplate,
+  RepositoryAnchor,
   IntelReport,
+  SekaiShushuDomain,
   PublicCompany,
   ResilienceFinding,
   SocialPost,

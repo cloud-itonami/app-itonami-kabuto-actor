@@ -19,9 +19,10 @@ import type {
 
 export namespace ResilienceFinding {
   export type PropertyKeys =
-    | 'affectedEdgeCount'
-    | 'affectedEntityIds'
+    | 'affectedEntities'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'detectedAt'
     | 'edgeId'
     | 'egressPermitted'
     | 'executionMode'
@@ -29,8 +30,10 @@ export namespace ResilienceFinding {
     | 'findingType'
     | 'governanceStatus'
     | 'isPublished'
-    | 'jurisdictionCode'
-    | 'severityScore'
+    | 'narrative'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'severity'
     | 'templateId'
     | 'updatedAt'
     | 'validationDigest';
@@ -45,21 +48,27 @@ export namespace ResilienceFinding {
     /**
      *   property status: active
      *
-     *   display name: 'AffectedEdgeCount'
+     *   display name: 'AffectedEntities'
      */
-    readonly affectedEdgeCount: $PropType['integer'] | undefined;
+    readonly affectedEntities: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AffectedEntityIds'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly affectedEntityIds: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DetectedAt'
+     */
+    readonly detectedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -105,15 +114,27 @@ export namespace ResilienceFinding {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'Narrative'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly narrative: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly severityScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Severity'
+     */
+    readonly severity: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -162,7 +183,7 @@ export interface ResilienceFinding extends $ObjectTypeDefinition {
     strictProps: ResilienceFinding.StrictProps;
     requiredProps: 'findingId';
     apiName: 'ResilienceFinding';
-    description: 'An observation record identifying concentration risk, single-source dependency, or jurisdictional exposure.';
+    description: 'An observation-level finding about supply-chain concentration risk, single-source dependency, or jurisdictional exposure.';
     displayName: 'Resilience Finding';
     icon: {
       type: 'blueprint';
@@ -171,10 +192,10 @@ export interface ResilienceFinding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       intelReports: $ObjectMetadata.Link<IntelReport, true>;
@@ -188,21 +209,27 @@ export interface ResilienceFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AffectedEdgeCount'
+       *   display name: 'AffectedEntities'
        */
-      affectedEdgeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      affectedEntities: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AffectedEntityIds'
+       *   display name: 'CanonicalTargetId'
        */
-      affectedEntityIds: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DetectedAt'
+       */
+      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -248,15 +275,27 @@ export interface ResilienceFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'Narrative'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      narrative: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityScore'
+       *   display name: 'OntologyVerificationState'
        */
-      severityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Severity'
+       */
+      severity: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

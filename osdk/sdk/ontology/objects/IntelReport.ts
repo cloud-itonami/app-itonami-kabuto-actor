@@ -18,20 +18,21 @@ import type {
 
 export namespace IntelReport {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'findingCount'
     | 'findingId'
     | 'governanceStatus'
-    | 'isPublished'
+    | 'ontologyVerificationState'
     | 'publishedAt'
-    | 'reportCid'
     | 'reportId'
     | 'reportTitle'
+    | 'repositoryAnchorId'
+    | 'summaryText'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'vizDataCid';
+    | 'validationDigest';
 
   export interface Links {
     readonly resilienceFinding: $SingleLinkAccessor<ResilienceFinding>;
@@ -39,6 +40,12 @@ export namespace IntelReport {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,21 +85,15 @@ export namespace IntelReport {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ReportCid'
-     */
-    readonly reportCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,6 +109,18 @@ export namespace IntelReport {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SummaryText'
+     */
+    readonly summaryText: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -117,12 +130,6 @@ export namespace IntelReport {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VizDataCid'
-     */
-    readonly vizDataCid: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -153,7 +160,7 @@ export interface IntelReport extends $ObjectTypeDefinition {
     strictProps: IntelReport.StrictProps;
     requiredProps: 'reportId';
     apiName: 'IntelReport';
-    description: 'A published intelligence report aggregating resilience findings and supply-chain visualization data.';
+    description: 'A published intelligence report aggregating resilience findings and supply-chain observations for downstream consumption.';
     displayName: 'Intel Report';
     icon: {
       type: 'blueprint';
@@ -162,10 +169,10 @@ export interface IntelReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       resilienceFinding: $ObjectMetadata.Link<ResilienceFinding, false>;
@@ -175,6 +182,12 @@ export interface IntelReport extends $ObjectTypeDefinition {
     primaryKeyApiName: 'reportId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,21 +227,15 @@ export interface IntelReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ReportCid'
-       */
-      reportCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,6 +251,18 @@ export interface IntelReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SummaryText'
+       */
+      summaryText: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -253,12 +272,6 @@ export interface IntelReport extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VizDataCid'
-       */
-      vizDataCid: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.IntelReport';
     status: 'ACTIVE';

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishIntelReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,23 +53,17 @@ export namespace publishIntelReport {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    reportCid: {
-      displayName: 'ReportCid';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     reportId: {
       displayName: 'ReportId';
@@ -73,6 +73,18 @@ export namespace publishIntelReport {
     };
     reportTitle: {
       displayName: 'ReportTitle';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    summaryText: {
+      displayName: 'SummaryText';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -89,18 +101,14 @@ export namespace publishIntelReport {
       nullable: false;
       type: 'string';
     };
-    vizDataCid: {
-      displayName: 'VizDataCid';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Aggregates resilience findings into a content-addressed report and publishes via the Kabuto lexicon after audit gates.
+   * Aggregate resilience findings into a governed intelligence report and publish through audit gates.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -113,27 +121,27 @@ export namespace publishIntelReport {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly reportCid: ActionParam.PrimitiveType<'string'>;
 
     readonly reportId: ActionParam.PrimitiveType<'string'>;
 
     readonly reportTitle: ActionParam.PrimitiveType<'string'>;
 
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly summaryText: ActionParam.PrimitiveType<'string'>;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly vizDataCid?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Aggregates resilience findings into a content-addressed report and publishes via the Kabuto lexicon after audit gates.
+     * Aggregate resilience findings into a governed intelligence report and publish through audit gates.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishIntelReport.Params,
@@ -148,31 +156,32 @@ export namespace publishIntelReport {
 }
 
 /**
- * Aggregates resilience findings into a content-addressed report and publishes via the Kabuto lexicon after audit gates.
+ * Aggregate resilience findings into a governed intelligence report and publish through audit gates.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"integer">} findingCount
  * @param {ActionParam.PrimitiveType<"string">} [findingId]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
- * @param {ActionParam.PrimitiveType<"string">} reportCid
  * @param {ActionParam.PrimitiveType<"string">} reportId
  * @param {ActionParam.PrimitiveType<"string">} reportTitle
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} summaryText
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [vizDataCid]
  */
 export interface publishIntelReport extends ActionDefinition<publishIntelReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishIntelReport';
-    description: 'Aggregates resilience findings into a content-addressed report and publishes via the Kabuto lexicon after audit gates.';
+    description: 'Aggregate resilience findings into a governed intelligence report and publish through audit gates.';
     displayName: 'Publish Intel Report';
     modifiedEntities: {
       IntelReport: {

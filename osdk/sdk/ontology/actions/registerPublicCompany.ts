@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerPublicCompany {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     companyName: {
       displayName: 'CompanyName';
       multiplicity: false;
@@ -59,8 +65,20 @@ export namespace registerPublicCompany {
       nullable: true;
       type: 'string';
     };
-    leiIdentifier: {
-      displayName: 'LeiIdentifier';
+    leiCode: {
+      displayName: 'LeiCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,9 +110,11 @@ export namespace registerPublicCompany {
   };
 
   /**
-   * Registers a new exchange-listed company into the Kabuto Datom log with ticker, LEI, ISIN, and sector metadata.
+   * Ingest a new exchange-listed company record into the Kabuto knowledge graph from public sources.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly companyName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -111,7 +131,11 @@ export namespace registerPublicCompany {
 
     readonly isinCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly leiIdentifier?: ActionParam.PrimitiveType<'string'> | null;
+    readonly leiCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sectorCode?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerPublicCompany {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new exchange-listed company into the Kabuto Datom log with ticker, LEI, ISIN, and sector metadata.
+     * Ingest a new exchange-listed company record into the Kabuto knowledge graph from public sources.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerPublicCompany.Params,
@@ -140,12 +164,13 @@ export namespace registerPublicCompany {
 }
 
 /**
- * Registers a new exchange-listed company into the Kabuto Datom log with ticker, LEI, ISIN, and sector metadata.
+ * Ingest a new exchange-listed company record into the Kabuto knowledge graph from public sources.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} companyName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -154,7 +179,9 @@ export namespace registerPublicCompany {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} [isinCode]
- * @param {ActionParam.PrimitiveType<"string">} [leiIdentifier]
+ * @param {ActionParam.PrimitiveType<"string">} [leiCode]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [sectorCode]
  * @param {ActionParam.PrimitiveType<"string">} tickerSymbol
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -163,7 +190,7 @@ export namespace registerPublicCompany {
 export interface registerPublicCompany extends ActionDefinition<registerPublicCompany.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerPublicCompany';
-    description: 'Registers a new exchange-listed company into the Kabuto Datom log with ticker, LEI, ISIN, and sector metadata.';
+    description: 'Ingest a new exchange-listed company record into the Kabuto knowledge graph from public sources.';
     displayName: 'Register Public Company';
     modifiedEntities: {
       PublicCompany: {

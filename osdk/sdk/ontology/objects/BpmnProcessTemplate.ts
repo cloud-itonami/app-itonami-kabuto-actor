@@ -17,25 +17,33 @@ import type {
 
 export namespace BpmnProcessTemplate {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'gateCount'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastModifiedAt'
-    | 'manifestCid'
+    | 'manifestDigest'
+    | 'ontologyVerificationState'
     | 'processName'
     | 'processVersion'
+    | 'repositoryAnchorId'
+    | 'taskCount'
     | 'templateId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly resilienceFindings: ResilienceFinding.ObjectSet;
+    readonly processFindings: ResilienceFinding.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +65,6 @@ export namespace BpmnProcessTemplate {
     /**
      *   property status: active
      *
-     *   display name: 'GateCount'
-     */
-    readonly gateCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -75,15 +77,15 @@ export namespace BpmnProcessTemplate {
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'ManifestDigest'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly manifestDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ManifestCid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manifestCid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,6 +98,18 @@ export namespace BpmnProcessTemplate {
      *   display name: 'ProcessVersion'
      */
     readonly processVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TaskCount'
+     */
+    readonly taskCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface BpmnProcessTemplate extends $ObjectTypeDefinition {
     strictProps: BpmnProcessTemplate.StrictProps;
     requiredProps: 'templateId';
     apiName: 'BpmnProcessTemplate';
-    description: 'A BPMN process template used to model supply-chain resilience workflows and governance gates.';
+    description: 'A Business Process Model and Notation template used to orchestrate ingestion, analysis, and publication workflows.';
     displayName: 'BPMN Process Template';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,24 @@ export interface BpmnProcessTemplate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      resilienceFindings: $ObjectMetadata.Link<ResilienceFinding, true>;
+      processFindings: $ObjectMetadata.Link<ResilienceFinding, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'templateId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +206,6 @@ export interface BpmnProcessTemplate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateCount'
-       */
-      gateCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,15 +218,15 @@ export interface BpmnProcessTemplate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'ManifestDigest'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      manifestDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ManifestCid'
+       *   display name: 'OntologyVerificationState'
        */
-      manifestCid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,6 +239,18 @@ export interface BpmnProcessTemplate extends $ObjectTypeDefinition {
        *   display name: 'ProcessVersion'
        */
       processVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TaskCount'
+       */
+      taskCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -18,20 +18,23 @@ import type {
 
 export namespace SupplyEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'customerEntityId'
+    | 'customerName'
     | 'edgeId'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isSingleSource'
-    | 'jurisdictionCode'
+    | 'jurisdiction'
+    | 'ontologyVerificationState'
     | 'productCategory'
-    | 'supplierEntityId'
+    | 'repositoryAnchorId'
+    | 'supplierName'
     | 'updatedAt'
     | 'validationDigest'
-    | 'volumeSharePercent';
+    | 'volumeShare';
 
   export interface Links {
     readonly company: $SingleLinkAccessor<PublicCompany>;
@@ -42,15 +45,21 @@ export namespace SupplyEdge {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CustomerEntityId'
+     *   display name: 'CustomerName'
      */
-    readonly customerEntityId: $PropType['string'] | undefined;
+    readonly customerName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,9 +99,15 @@ export namespace SupplyEdge {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'Jurisdiction'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly jurisdiction: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,9 +117,15 @@ export namespace SupplyEdge {
     /**
      *   property status: active
      *
-     *   display name: 'SupplierEntityId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly supplierEntityId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SupplierName'
+     */
+    readonly supplierName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,9 +141,9 @@ export namespace SupplyEdge {
     /**
      *   property status: active
      *
-     *   display name: 'VolumeSharePercent'
+     *   display name: 'VolumeShare'
      */
-    readonly volumeSharePercent: $PropType['double'] | undefined;
+    readonly volumeShare: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -153,7 +174,7 @@ export interface SupplyEdge extends $ObjectTypeDefinition {
     strictProps: SupplyEdge.StrictProps;
     requiredProps: 'edgeId';
     apiName: 'SupplyEdge';
-    description: 'A first-class directed edge representing a supplier-to-customer relationship in the global supply chain.';
+    description: 'A directed supplier-to-customer relationship representing a first-class edge in the global supply chain graph.';
     displayName: 'Supply Edge';
     icon: {
       type: 'blueprint';
@@ -162,10 +183,10 @@ export interface SupplyEdge extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       company: $ObjectMetadata.Link<PublicCompany, false>;
@@ -178,15 +199,21 @@ export interface SupplyEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CustomerEntityId'
+       *   display name: 'CustomerName'
        */
-      customerEntityId: $PropertyDef<'string', 'nullable', 'single'>;
+      customerName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,9 +253,15 @@ export interface SupplyEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'Jurisdiction'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      jurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -238,9 +271,15 @@ export interface SupplyEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SupplierEntityId'
+       *   display name: 'RepositoryAnchorId'
        */
-      supplierEntityId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SupplierName'
+       */
+      supplierName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,9 +295,9 @@ export interface SupplyEdge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VolumeSharePercent'
+       *   display name: 'VolumeShare'
        */
-      volumeSharePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      volumeShare: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.SupplyEdge';
     status: 'ACTIVE';
