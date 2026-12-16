@@ -17,17 +17,20 @@ import type {
 
 export namespace SocialPost {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'draftedAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isApproved'
-    | 'platformName'
+    | 'ontologyVerificationState'
+    | 'platform'
     | 'postContent'
-    | 'postedAt'
     | 'postId'
-    | 'referencedReportId'
+    | 'relatedFindingId'
     | 'reportId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -39,9 +42,21 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DraftedAt'
+     */
+    readonly draftedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +84,15 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'PlatformName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly platformName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Platform'
+     */
+    readonly platform: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +102,27 @@ export namespace SocialPost {
     /**
      *   property status: active
      *
-     *   display name: 'PostedAt'
-     */
-    readonly postedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'PostId'
      */
     readonly postId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ReferencedReportId'
+     *   display name: 'RelatedFindingId'
      */
-    readonly referencedReportId: $PropType['string'] | undefined;
+    readonly relatedFindingId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReportId'
      */
     readonly reportId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface SocialPost extends $ObjectTypeDefinition {
     strictProps: SocialPost.StrictProps;
     requiredProps: 'postId';
     apiName: 'SocialPost';
-    description: 'A social-media post referencing Kabuto findings, used for public outreach and awareness.';
+    description: 'A social-media post generated from Kabuto observations, subject to approval gates before publication.';
     displayName: 'Social Post';
     icon: {
       type: 'blueprint';
@@ -153,10 +174,10 @@ export interface SocialPost extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       intelReport: $ObjectMetadata.Link<IntelReport, false>;
@@ -168,9 +189,21 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DraftedAt'
+       */
+      draftedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,9 +231,15 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PlatformName'
+       *   display name: 'OntologyVerificationState'
        */
-      platformName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Platform'
+       */
+      platform: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +249,27 @@ export interface SocialPost extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PostedAt'
-       */
-      postedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'PostId'
        */
       postId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReferencedReportId'
+       *   display name: 'RelatedFindingId'
        */
-      referencedReportId: $PropertyDef<'string', 'nullable', 'single'>;
+      relatedFindingId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReportId'
        */
       reportId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

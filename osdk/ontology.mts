@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kabuto-actor under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -93,13 +137,16 @@ export const objPublicCompany = defineObject({
     companyName: str(),
     tickerSymbol: str(),
     exchangeCode: str(),
-    leiIdentifier: str(),
+    leiCode: str(),
     isinCode: str(),
     sectorCode: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,48 +156,26 @@ export const objSupplyEdge = defineObject({
   apiName: "SupplyEdge",
   displayName: "Supply Edge",
   pluralDisplayName: "Supply Edges",
-  description: "A first-class directed edge representing a supplier-to-customer relationship in the global supply chain.",
+  description: "A directed supplier-to-customer relationship representing a first-class edge in the global supply chain graph.",
   primaryKeyPropertyApiName: "edgeId",
   titlePropertyApiName: "edgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
     edgeId: str(),
-    supplierEntityId: str(),
-    customerEntityId: str(),
+    supplierName: str(),
+    customerName: str(),
     productCategory: str(),
-    volumeSharePercent: dbl(),
-    jurisdictionCode: str(),
+    volumeShare: dbl(),
     isSingleSource: bool(),
+    jurisdiction: str(),
     entityId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objBpmnProcessTemplate = defineObject({
-  apiName: "BpmnProcessTemplate",
-  displayName: "BPMN Process Template",
-  pluralDisplayName: "BPMN Process Templates",
-  description: "A BPMN process template used to model supply-chain resilience workflows and governance gates.",
-  primaryKeyPropertyApiName: "templateId",
-  titlePropertyApiName: "templateId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    templateId: str(),
-    processName: str(),
-    processVersion: str(),
-    gateCount: int(),
-    manifestCid: str(),
-    isActive: bool(),
-    lastModifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -160,24 +185,27 @@ export const objResilienceFinding = defineObject({
   apiName: "ResilienceFinding",
   displayName: "Resilience Finding",
   pluralDisplayName: "Resilience Findings",
-  description: "An observation record identifying concentration risk, single-source dependency, or jurisdictional exposure.",
+  description: "An observation-level finding about supply-chain concentration risk, single-source dependency, or jurisdictional exposure.",
   primaryKeyPropertyApiName: "findingId",
   titlePropertyApiName: "findingId",
   implementsInterfaces: interfaceMapping,
   properties: {
     findingId: str(),
     findingType: str(),
-    severityScore: dbl(),
-    affectedEntityIds: str(),
-    affectedEdgeCount: int(),
-    jurisdictionCode: str(),
+    severity: dbl(),
+    affectedEntities: int(),
+    narrative: str(),
     isPublished: bool(),
+    detectedAt: ts(),
     edgeId: str(),
     templateId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -187,23 +215,51 @@ export const objIntelReport = defineObject({
   apiName: "IntelReport",
   displayName: "Intel Report",
   pluralDisplayName: "Intel Reports",
-  description: "A published intelligence report aggregating resilience findings and supply-chain visualization data.",
+  description: "A published intelligence report aggregating resilience findings and supply-chain observations for downstream consumption.",
   primaryKeyPropertyApiName: "reportId",
   titlePropertyApiName: "reportId",
   implementsInterfaces: interfaceMapping,
   properties: {
     reportId: str(),
     reportTitle: str(),
-    reportCid: str(),
+    summaryText: str(),
     findingCount: int(),
-    vizDataCid: str(),
-    isPublished: bool(),
     publishedAt: ts(),
     findingId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objBpmnProcessTemplate = defineObject({
+  apiName: "BpmnProcessTemplate",
+  displayName: "BPMN Process Template",
+  pluralDisplayName: "BPMN Process Templates",
+  description: "A Business Process Model and Notation template used to orchestrate ingestion, analysis, and publication workflows.",
+  primaryKeyPropertyApiName: "templateId",
+  titlePropertyApiName: "templateId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    templateId: str(),
+    processName: str(),
+    processVersion: str(),
+    taskCount: int(),
+    isActive: bool(),
+    manifestDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -213,22 +269,25 @@ export const objSocialPost = defineObject({
   apiName: "SocialPost",
   displayName: "Social Post",
   pluralDisplayName: "Social Posts",
-  description: "A social-media post referencing Kabuto findings, used for public outreach and awareness.",
+  description: "A social-media post generated from Kabuto observations, subject to approval gates before publication.",
   primaryKeyPropertyApiName: "postId",
   titlePropertyApiName: "postId",
   implementsInterfaces: interfaceMapping,
   properties: {
     postId: str(),
     postContent: str(),
-    referencedReportId: str(),
-    platformName: str(),
+    platform: str(),
     isApproved: bool(),
-    postedAt: ts(),
+    relatedFindingId: str(),
+    draftedAt: ts(),
     reportId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -326,14 +385,14 @@ export const linkReportSocialPosts = defineLink({
   manyForeignKeyProperty: "reportId",
 });
 
-export const linkProcessTemplateFindings = defineLink({
-  apiName: "processTemplateFindings",
+export const linkTemplateProcessFindings = defineLink({
+  apiName: "templateProcessFindings",
   one: {
     object: objBpmnProcessTemplate,
     metadata: {
-      apiName: "resilienceFindings",
-      displayName: "resilienceFindings",
-      pluralDisplayName: "resilienceFindings",
+      apiName: "processFindings",
+      displayName: "processFindings",
+      pluralDisplayName: "processFindings",
       visibility: "NORMAL",
     },
   },
@@ -349,11 +408,57 @@ export const linkProcessTemplateFindings = defineLink({
   manyForeignKeyProperty: "templateId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kabutoSupplyChainGraphToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kabutoSupplyChainGraphGovernedRecords",
+      displayName: "kabutoSupplyChainGraphGovernedRecords",
+      pluralDisplayName: "kabutoSupplyChainGraphGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPublicCompany,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kabutoSupplyChainGraphToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kabutoSupplyChainGraphDomainItems",
+      displayName: "kabutoSupplyChainGraphDomainItems",
+      pluralDisplayName: "kabutoSupplyChainGraphDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPublicCompany,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterPublicCompany = defineCreateObjectAction({
   objectType: objPublicCompany,
   apiName: "register-public-company",
   displayName: "Register Public Company",
-  description: "Registers a new exchange-listed company into the Kabuto Datom log with ticker, LEI, ISIN, and sector metadata.",
+  description: "Ingest a new exchange-listed company record into the Kabuto knowledge graph from public sources.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -372,12 +477,12 @@ export const actionRegisterSupplyEdge = defineCreateObjectAction({
   objectType: objSupplyEdge,
   apiName: "register-supply-edge",
   displayName: "Register Supply Edge",
-  description: "Creates a first-class directed supplier-to-customer edge in the supply-chain graph with volume share and jurisdiction data.",
+  description: "Record a new supplier-to-customer supply relationship as a first-class edge in the graph.",
   status: "active",
   parameterConfiguration: {
     edgeId: reqStr(),
-    supplierEntityId: reqStr(),
-    customerEntityId: reqStr(),
+    supplierName: reqStr(),
+    customerName: reqStr(),
     productCategory: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -391,13 +496,13 @@ export const actionAnalyzeResilience = defineCreateObjectAction({
   objectType: objResilienceFinding,
   apiName: "analyze-resilience",
   displayName: "Analyze Resilience",
-  description: "Computes concentration and single-source risk findings across the supply-edge graph and emits resilience observation records.",
+  description: "Compute concentration-risk and single-source findings across the supply-chain graph.",
   status: "active",
   parameterConfiguration: {
     findingId: reqStr(),
     findingType: reqStr(),
-    severityScore: reqDbl(),
-    affectedEntityIds: reqStr(),
+    severity: reqDbl(),
+    affectedEntities: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -410,31 +515,12 @@ export const actionPublishIntelReport = defineCreateObjectAction({
   objectType: objIntelReport,
   apiName: "publish-intel-report",
   displayName: "Publish Intel Report",
-  description: "Aggregates resilience findings into a content-addressed report and publishes via the Kabuto lexicon after audit gates.",
+  description: "Aggregate resilience findings into a governed intelligence report and publish through audit gates.",
   status: "active",
   parameterConfiguration: {
     reportId: reqStr(),
     reportTitle: reqStr(),
-    reportCid: reqStr(),
-    findingCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionPublishSupplyChainViz = defineCreateObjectAction({
-  objectType: objIntelReport,
-  apiName: "publish-supply-chain-viz",
-  displayName: "Publish Supply Chain Visualization",
-  description: "Generates and publishes a supply-chain visualization dataset linked to an intel report for downstream rendering.",
-  status: "active",
-  parameterConfiguration: {
-    reportId: reqStr(),
-    reportTitle: reqStr(),
-    reportCid: reqStr(),
+    summaryText: reqStr(),
     findingCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -448,13 +534,13 @@ export const actionApproveSocialPost = defineCreateObjectAction({
   objectType: objSocialPost,
   apiName: "approve-social-post",
   displayName: "Approve Social Post",
-  description: "Approves a social media post referencing Kabuto findings after passing the social governance gate.",
+  description: "Gate-approve a drafted social post for publication after review.",
   status: "active",
   parameterConfiguration: {
     postId: reqStr(),
     postContent: reqStr(),
-    referencedReportId: reqStr(),
-    platformName: reqStr(),
+    platform: reqStr(),
+    isApproved: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

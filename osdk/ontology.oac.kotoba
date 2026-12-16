@@ -6,57 +6,65 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kabuto-actor")
   (:iri-base "https://itonami.cloud/ns/kabuto-supply-chain-graph#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kabuto-supply-chain-graph/PublicCompany
     (:extends [:kotoba/Resource])
-    (:implements [:kabuto-supply-chain-graph/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kabuto-supply-chain-graph/entityId)
-    (:required [:kabuto-supply-chain-graph/entityId :kabuto-supply-chain-graph/companyName :kabuto-supply-chain-graph/tickerSymbol :kabuto-supply-chain-graph/exchangeCode :kabuto-supply-chain-graph/leiIdentifier :kabuto-supply-chain-graph/isinCode :kabuto-supply-chain-graph/sectorCode])
-    (:invariant "Every PublicCompany must have a valid LEI or ISIN identifier and a non-empty ticker symbol.")
-    (:meaning "Core entity representing an exchange-listed company in the knowledge graph"))
+    (:required [:kabuto-supply-chain-graph/entityId :kabuto-supply-chain-graph/companyName :kabuto-supply-chain-graph/tickerSymbol :kabuto-supply-chain-graph/exchangeCode :kabuto-supply-chain-graph/leiCode :kabuto-supply-chain-graph/isinCode :kabuto-supply-chain-graph/sectorCode])
+    (:invariant "Every PublicCompany must have a valid tickerSymbol or leiCode; isListed must be true for active records.")
+    (:meaning "Core observation entity representing an exchange-listed company in the knowledge graph."))
 
   (class :kabuto-supply-chain-graph/SupplyEdge
     (:extends [:kotoba/Resource])
-    (:implements [:kabuto-supply-chain-graph/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kabuto-supply-chain-graph/edgeId)
-    (:required [:kabuto-supply-chain-graph/edgeId :kabuto-supply-chain-graph/supplierEntityId :kabuto-supply-chain-graph/customerEntityId :kabuto-supply-chain-graph/productCategory :kabuto-supply-chain-graph/volumeSharePercent :kabuto-supply-chain-graph/jurisdictionCode :kabuto-supply-chain-graph/isSingleSource :kabuto-supply-chain-graph/entityId])
-    (:invariant "A SupplyEdge must reference exactly one supplier and one customer PublicCompany; self-loops are prohibited.")
-    (:meaning "Directed edge connecting a supplier company to a customer company"))
-
-  (class :kabuto-supply-chain-graph/BpmnProcessTemplate
-    (:extends [:kotoba/Resource])
-    (:implements [:kabuto-supply-chain-graph/DomainGovernedArtifact])
-    (:primary-key :kabuto-supply-chain-graph/templateId)
-    (:required [:kabuto-supply-chain-graph/templateId :kabuto-supply-chain-graph/processName :kabuto-supply-chain-graph/processVersion :kabuto-supply-chain-graph/gateCount :kabuto-supply-chain-graph/manifestCid :kabuto-supply-chain-graph/isActive :kabuto-supply-chain-graph/lastModifiedAt])
-    (:invariant "A ResilienceFinding must have a severityScore in [0.0, 1.0] and at least one affected entity reference.")
-    (:meaning "Observation record identifying concentration or single-source risk"))
+    (:required [:kabuto-supply-chain-graph/edgeId :kabuto-supply-chain-graph/supplierName :kabuto-supply-chain-graph/customerName :kabuto-supply-chain-graph/productCategory :kabuto-supply-chain-graph/volumeShare :kabuto-supply-chain-graph/isSingleSource :kabuto-supply-chain-graph/jurisdiction :kabuto-supply-chain-graph/entityId])
+    (:invariant "volumeShare must be between 0.0 and 1.0; isSingleSource implies no other edge with the same productCategory and customerName.")
+    (:meaning "Directed edge entity connecting a supplier to a customer in the supply-chain graph."))
 
   (class :kabuto-supply-chain-graph/ResilienceFinding
     (:extends [:kotoba/Resource])
-    (:implements [:kabuto-supply-chain-graph/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kabuto-supply-chain-graph/findingId)
-    (:required [:kabuto-supply-chain-graph/findingId :kabuto-supply-chain-graph/findingType :kabuto-supply-chain-graph/severityScore :kabuto-supply-chain-graph/affectedEntityIds :kabuto-supply-chain-graph/affectedEdgeCount :kabuto-supply-chain-graph/jurisdictionCode :kabuto-supply-chain-graph/isPublished :kabuto-supply-chain-graph/edgeId :kabuto-supply-chain-graph/templateId])
-    (:invariant "A BpmnProcessTemplate must define at least one governance gate and have a valid manifest CID.")
-    (:meaning "Governance workflow template defining audit and publication gates"))
+    (:required [:kabuto-supply-chain-graph/findingId :kabuto-supply-chain-graph/findingType :kabuto-supply-chain-graph/severity :kabuto-supply-chain-graph/affectedEntities :kabuto-supply-chain-graph/narrative :kabuto-supply-chain-graph/isPublished :kabuto-supply-chain-graph/detectedAt :kabuto-supply-chain-graph/edgeId :kabuto-supply-chain-graph/templateId])
+    (:invariant "severity must be between 0.0 and 1.0; isPublished must be false until all publication gates are satisfied.")
+    (:meaning "Observation-level finding about concentration or jurisdictional risk derived from supply-edge analysis."))
 
   (class :kabuto-supply-chain-graph/IntelReport
     (:extends [:kotoba/Resource])
-    (:implements [:kabuto-supply-chain-graph/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kabuto-supply-chain-graph/reportId)
-    (:required [:kabuto-supply-chain-graph/reportId :kabuto-supply-chain-graph/reportTitle :kabuto-supply-chain-graph/reportCid :kabuto-supply-chain-graph/findingCount :kabuto-supply-chain-graph/vizDataCid :kabuto-supply-chain-graph/isPublished :kabuto-supply-chain-graph/publishedAt :kabuto-supply-chain-graph/findingId])
-    (:invariant "An IntelReport must reference at least one ResilienceFinding and have a valid vizDataCid before publication.")
-    (:meaning "Published aggregation of resilience findings with visualization payload"))
+    (:required [:kabuto-supply-chain-graph/reportId :kabuto-supply-chain-graph/reportTitle :kabuto-supply-chain-graph/summaryText :kabuto-supply-chain-graph/findingCount :kabuto-supply-chain-graph/publishedAt :kabuto-supply-chain-graph/findingId])
+    (:invariant "egressPermitted must be false by default; validationDigest must match the SHA-256 of the report content at publication time.")
+    (:meaning "Published aggregation artifact containing resilience findings for downstream consumption."))
+
+  (class :kabuto-supply-chain-graph/BpmnProcessTemplate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kabuto-supply-chain-graph/templateId)
+    (:required [:kabuto-supply-chain-graph/templateId :kabuto-supply-chain-graph/processName :kabuto-supply-chain-graph/processVersion :kabuto-supply-chain-graph/taskCount :kabuto-supply-chain-graph/isActive :kabuto-supply-chain-graph/manifestDigest])
+    (:invariant "isActive must be true only when manifestDigest matches the current BPMN manifest; processVersion must follow semver.")
+    (:meaning "Process orchestration template governing ingestion, analysis, and publication workflows."))
 
   (class :kabuto-supply-chain-graph/SocialPost
     (:extends [:kotoba/Resource])
-    (:implements [:kabuto-supply-chain-graph/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kabuto-supply-chain-graph/postId)
-    (:required [:kabuto-supply-chain-graph/postId :kabuto-supply-chain-graph/postContent :kabuto-supply-chain-graph/referencedReportId :kabuto-supply-chain-graph/platformName :kabuto-supply-chain-graph/isApproved :kabuto-supply-chain-graph/postedAt :kabuto-supply-chain-graph/reportId])
-    (:invariant "A SocialPost must reference exactly one IntelReport and cannot be approved without passing the social gate.")
-    (:meaning "Public outreach artifact referencing Kabuto findings"))
+    (:required [:kabuto-supply-chain-graph/postId :kabuto-supply-chain-graph/postContent :kabuto-supply-chain-graph/platform :kabuto-supply-chain-graph/isApproved :kabuto-supply-chain-graph/relatedFindingId :kabuto-supply-chain-graph/draftedAt :kabuto-supply-chain-graph/reportId])
+    (:invariant "isApproved must be false until the approve-social-post action completes; relatedFindingId must reference an existing ResilienceFinding.")
+    (:meaning "Social-media communication artifact derived from resilience findings, subject to approval."))
 
   (relation :kabuto-supply-chain-graph/companySupplyEdges
     (:from :kabuto-supply-chain-graph/PublicCompany)
@@ -78,45 +86,51 @@
     (:to :kabuto-supply-chain-graph/SocialPost)
     (:foreign-key :kabuto-supply-chain-graph/reportId))
 
-  (relation :kabuto-supply-chain-graph/processTemplateFindings
+  (relation :kabuto-supply-chain-graph/templateProcessFindings
     (:from :kabuto-supply-chain-graph/BpmnProcessTemplate)
     (:to :kabuto-supply-chain-graph/ResilienceFinding)
     (:foreign-key :kabuto-supply-chain-graph/templateId))
+
+  (cross-relation :kabuto-supply-chain-graph/kabutoSupplyChainGraphToRepositoryAnchor
+    (:from :kabuto-supply-chain-graph/PublicCompany)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kabuto-supply-chain-graph/repositoryAnchorId))
+
+  (cross-relation :kabuto-supply-chain-graph/kabutoSupplyChainGraphToCanonicalParent
+    (:from :kabuto-supply-chain-graph/PublicCompany)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kabuto-supply-chain-graph/canonicalTargetId))
 
   (action :kabuto-supply-chain-graph/register-public-company
     (:target :kabuto-supply-chain-graph/PublicCompany)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new exchange-listed company into the Kabuto Datom log with ticker, LEI, ISIN, and sector metadata."))
+    (:meaning "Ingest a new exchange-listed company record into the Kabuto knowledge graph from public sources."))
 
   (action :kabuto-supply-chain-graph/register-supply-edge
     (:target :kabuto-supply-chain-graph/SupplyEdge)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a first-class directed supplier-to-customer edge in the supply-chain graph with volume share and jurisdiction data."))
+    (:meaning "Record a new supplier-to-customer supply relationship as a first-class edge in the graph."))
 
   (action :kabuto-supply-chain-graph/analyze-resilience
     (:target :kabuto-supply-chain-graph/ResilienceFinding)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Computes concentration and single-source risk findings across the supply-edge graph and emits resilience observation records."))
+    (:meaning "Compute concentration-risk and single-source findings across the supply-chain graph."))
 
   (action :kabuto-supply-chain-graph/publish-intel-report
     (:target :kabuto-supply-chain-graph/IntelReport)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Aggregates resilience findings into a content-addressed report and publishes via the Kabuto lexicon after audit gates."))
-
-  (action :kabuto-supply-chain-graph/publish-supply-chain-viz
-    (:target :kabuto-supply-chain-graph/IntelReport)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Generates and publishes a supply-chain visualization dataset linked to an intel report for downstream rendering."))
+    (:meaning "Aggregate resilience findings into a governed intelligence report and publish through audit gates."))
 
   (action :kabuto-supply-chain-graph/approve-social-post
     (:target :kabuto-supply-chain-graph/SocialPost)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Approves a social media post referencing Kabuto findings after passing the social governance gate."))
+    (:meaning "Gate-approve a drafted social post for publication after review."))
 
 )

@@ -11,22 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace analyzeResilience {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    affectedEdgeCount: {
-      displayName: 'AffectedEdgeCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    affectedEntityIds: {
-      displayName: 'AffectedEntityIds';
+    affectedEntities: {
+      displayName: 'AffectedEntities';
       multiplicity: false;
       nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    detectedAt: {
+      displayName: 'DetectedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     edgeId: {
@@ -71,14 +77,26 @@ export namespace analyzeResilience {
       nullable: true;
       type: 'boolean';
     };
-    jurisdictionCode: {
-      displayName: 'JurisdictionCode';
+    narrative: {
+      displayName: 'Narrative';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    severityScore: {
-      displayName: 'SeverityScore';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    severity: {
+      displayName: 'Severity';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -104,14 +122,16 @@ export namespace analyzeResilience {
   };
 
   /**
-   * Computes concentration and single-source risk findings across the supply-edge graph and emits resilience observation records.
+   * Compute concentration-risk and single-source findings across the supply-chain graph.
    */
   export interface Params {
-    readonly affectedEdgeCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly affectedEntities: ActionParam.PrimitiveType<'integer'>;
 
-    readonly affectedEntityIds: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly detectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly edgeId?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -127,9 +147,13 @@ export namespace analyzeResilience {
 
     readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly jurisdictionCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly narrative?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly severityScore: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly severity: ActionParam.PrimitiveType<'double'>;
 
     readonly templateId?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -141,7 +165,7 @@ export namespace analyzeResilience {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Computes concentration and single-source risk findings across the supply-edge graph and emits resilience observation records.
+     * Compute concentration-risk and single-source findings across the supply-chain graph.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: analyzeResilience.Params,
@@ -156,15 +180,16 @@ export namespace analyzeResilience {
 }
 
 /**
- * Computes concentration and single-source risk findings across the supply-edge graph and emits resilience observation records.
+ * Compute concentration-risk and single-source findings across the supply-chain graph.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [affectedEdgeCount]
- * @param {ActionParam.PrimitiveType<"string">} affectedEntityIds
+ * @param {ActionParam.PrimitiveType<"integer">} affectedEntities
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [detectedAt]
  * @param {ActionParam.PrimitiveType<"string">} [edgeId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
@@ -172,8 +197,10 @@ export namespace analyzeResilience {
  * @param {ActionParam.PrimitiveType<"string">} findingType
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"string">} [jurisdictionCode]
- * @param {ActionParam.PrimitiveType<"double">} severityScore
+ * @param {ActionParam.PrimitiveType<"string">} [narrative]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} severity
  * @param {ActionParam.PrimitiveType<"string">} [templateId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -181,7 +208,7 @@ export namespace analyzeResilience {
 export interface analyzeResilience extends ActionDefinition<analyzeResilience.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'analyzeResilience';
-    description: 'Computes concentration and single-source risk findings across the supply-edge graph and emits resilience observation records.';
+    description: 'Compute concentration-risk and single-source findings across the supply-chain graph.';
     displayName: 'Analyze Resilience';
     modifiedEntities: {
       ResilienceFinding: {
